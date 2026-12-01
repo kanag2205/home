@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="チューリングから対話AIまで、入門6本と発展6本を日本語で読む。各論文の和訳、原典、最初に読む図と節を案内します。">
+<title>AI論文の読書案内</title>
+<link rel="stylesheet" href="./style.css"></head>
+<body id="top">
+<div class="bar"><strong>AI論文の読書案内</strong>
+<nav aria-label="目次">
+<a href="#start">入門編</a>
+<a href="#next">発展編</a>
+</nav>
+</div>
+<main>
+<header class="hero">
+<div>
+<h1>AIを論文で読む。</h1>
+<p>機械の知性をどう測るか。画像や言葉から何を学べるか。最初に読む図と節を手掛かりに、12本の論文を日本語でたどる読書ガイドです。</p>
+</div>
+<div class="shelf" aria-hidden="true">
+<span>Ⅰ</span>
+<span>Ⅱ</span>
+<span>Ⅲ</span>
+<span>Ⅳ</span>
+<span>Ⅴ</span>
+<span>Ⅵ</span>
+</div>
+</header>
+<section id="start">
+<header>
+<h2>入門編 ── 最初の6本</h2>
+<p>まずはチューリング、深層学習の総説、AlexNetまで。次の3本で、画像から言葉、対話へ進みます。</p>
+</header>
+<article>
+<span class="number">01</span>
+<div>
+<h3>計算する機械と知性</h3>
+<p class="meta">1950年　Computing Machinery and Intelligence — Alan Turing</p>
+<p class="reading">第1節「模倣ゲーム」と第2節の問答例。質問者には、相手の姿も声も分からない。手元に届く返答だけを頼りに判断する。この設定で何を観察できるようになり、何が依然として分からないかを考える。数式の前に、AIを研究するための問いの立て方に触れられる。</p>
+<div class="links">
+<a href="https://www.unixuser.org/~euske/doc/turing-ja/">本文和訳</a>
+<a href="https://crd.ndl.go.jp/reference/entry/index.php?id=1000045368&amp;page=ref_view">原論文の書誌・翻訳情報</a>
+</div>
+</div>
+</article>
+<article>
+<span class="number">02</span>
+<div>
+<h3>Deep learning</h3>
+<p class="meta">2015年　Yann LeCun、Yoshua Bengio、Geoffrey Hintonによる総説。</p>
+<p class="reading">冒頭の画像認識の例と、教師あり学習を説明する箇所。写真に「犬」と正解を付けて予測の間違いを直すのが教師あり学習。層を重ねると、輪郭のような単純な手掛かりから、物体の一部のような複雑な特徴まで学べる。人が与えるものと、モデルが学ぶものを一つずつ挙げられたら、次の実験論文に進む。</p>
+<div class="links">
+<a href="https://hiroyukichishiro.com/nature-deep-learning/">本文和訳</a>
+<a href="https://www.nature.com/articles/nature14539">原論文</a>
+</div>
+</div>
+</article>
+<article>
+<span class="number">03</span>
+<div>
+<h3>AlexNet</h3>
+<p class="meta">2012年　ImageNet Classification with Deep Convolutional Neural Networks — Alex Krizhevsky、Ilya Sutskever、Geoffrey Hinton</p>
+<p class="reading">図4の左側を先に見る。8枚のテスト写真のそれぞれに、モデルが選んだ上位5個の候補が並ぶ。ヒョウの写真で、ほかにどんな候補が上がったか。右側では、ポーズの違う犬や象を、ネットワークが似た画像として見つけている。2本目の「特徴を学ぶ」という説明を、予測と間違いの具体例で確かめられる。</p>
+<div class="links">
+<a href="https://hiroyukichishiro.com/imagenet-classification-with-deep-convolutional-neural-networks/">本文和訳</a>
+<a href="https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks">原論文</a>
+</div>
+</div>
+</article>
+<article>
+<span class="number">04</span>
+<div>
+<h3>word2vec</h3>
+<p class="meta">2013年　Efficient Estimation of Word Representations in Vector Space — Tomas Mikolov ほか</p>
+<p class="reading">第3節の図1と第4節の単語の例。身近な文で一語を隠してみる。周囲の語から中心の語を予測するのがCBOW、中心の語から周囲を予測するのがSkip-gram。どちらも文章そのものを練習問題として使い、単語を数値の並びで表す方法を学ぶ。AlexNetで画像の似かたを扱ったのに続き、ここでは言葉の似かたを扱える。</p>
+<div class="links">
+<a href="https://mu2197.tokyo/mox/machine-learning/natural-language-processing/word-embedding/word2vec/efficient-estimation-of-word-representations-in-vector-space/index.html">本文和訳</a>
+<a href="https://arxiv.org/abs/1301.3781">原論文</a>
+</div>
+</div>
+</article>
+<article>
+<span class="number">05</span>
+<div>
+<h3>Attention Is All You Need</h3>
+<p class="meta">2017年　Ashish Vaswani ほか</p>
+<p class="reading">第3.2.1節と図2の左。word2vecでは単語に一つの表現を学んだ。ここでは、各語の表現に、同じ文のほかの語からどの程度情報を取り込むかが変わる。「銀行でお金をおろす」と「大根をおろす」を例にすれば、同じ「おろす」でも参照したい語は違う。これは理解のための日本語例。原論文では英語からの機械翻訳でモデルを評価する。</p>
+<div class="links">
+<a href="https://hiroyukichishiro.com/attention-is-all-you-need/">本文和訳</a>
+<a href="https://arxiv.org/html/1706.03762v7">原論文</a>
+<a href="https://www.kolmopdf.com/showcase/attention/downloads/sbs-ja.pdf">和訳PDF</a>
+</div>
+</div>
+</article>
+<article>
+<span class="number">06</span>
+<div>
+<h3>InstructGPT</h3>
+<p class="meta">2022年　Training language models to follow instructions with human feedback — Long Ouyang ほか</p>
+<p class="reading">図2を左から右へ。人が望ましい回答を書く、複数の回答を順位付けする、その順位から学んだ評価を使ってモデルを調整する。1本目に戻って「ここで人は何を評価したのか」と問うと、自然な文章を書く能力と、依頼に役立つ回答を書く能力を区別しやすい。</p>
+<div class="links">
+<a href="https://hiroyukichishiro.com/training-language-models-to-follow-instructions-with-human-feedback/">本文和訳</a>
+<a href="https://arxiv.org/abs/2203.02155">原論文</a>
+</div>
+</div>
+</article>
+</section>
+<section id="next">
+<header>
+<h2>発展編 ── 関心で選ぶ6本</h2>
+<p>言語モデルの学習ならBERTとLLaMA、検索とエージェントならRAGとReAct、画像生成ならGANと潜在拡散モデルへ。RAGとReActの日本語資料は要旨訳とAI解説です。</p>
+</header>
+<article>
+<span class="number">07</span>
+<div>
+<h3>BERT　文章の前後から、語の意味をどう学ぶか</h3>
+<p class="meta">2018年　BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding — Jacob Devlin ほか</p>
+<p class="reading">「銀行で［　］を引き出した」とあれば、前後の語から空欄を推測できる。BERTはこの穴埋めに似た課題で、ラベルの付いていない大量の文章から文脈に応じた表現を学ぶ。その後、質問応答や文同士の関係判定など、課題ごとの正解例でモデルを微調整する。</p>
+<p class="reading">図1の左側にある事前学習と右側にある微調整を見比べる。質問応答を例に、共通して使う部分と、答えの開始・終了位置を予測するために変える部分をたどると、同じモデルを複数の仕事に使える理由が分かる。</p>
+<div class="links">
+<a href="https://hiroyukichishiro.com/bert-pre-training-of-deep-bidirectional-transformers-for-language-understanding/">本文和訳</a>
+<a href="https://arxiv.org/abs/1810.04805">原論文</a>
+</div>
+</div>
+</article>
+<article>
+<span class="number">08</span>
+<div>
+<h3>LLaMA　小さめのモデルを長く学習させるとどうなるか</h3>
+<p class="meta">2023年　LLaMA: Open and Efficient Foundation Language Models — Hugo Touvron ほか</p>
+<p class="reading">推論のたびに計算費用がかかるなら、学習時に計算を多く使ってでも、小さいモデルで高い性能を出す価値がある。初代LLaMAは公開データで複数サイズのモデルを学習させ、130億パラメータのモデルが、著者らが比較したベンチマークの多くで1,750億パラメータのGPT-3を上回った。</p>
+<p class="reading">序論で学習時と推論時のコストの違いを押さえた後、第3節で課題別の成績を読む。InstructGPTと並べると、どちらも小さいモデルが優位だった例を示しながら、一方は人の好み、もう一方は課題の成績を測っていることが分かる。</p>
+<div class="links">
+<a href="https://hiroyukichishiro.com/llama-open-and-efficient-foundation-language-models/">本文和訳</a>
+<a href="https://arxiv.org/abs/2302.13971">原論文</a>
+</div>
+</div>
+</article>
+<article>
+<span class="number">09</span>
+<div>
+<h3>RAG　モデルが学習時に覚えたことと、回答時に調べることをどう組み合わせるか</h3>
+<p class="meta">2020年　Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks — Patrick Lewis ほか</p>
+<p class="reading">著者らはWikipediaの文章を検索する仕組みと、検索結果を使って回答を書くモデルを組み合わせた。回答全体で同じ文章を参照すると仮定する方式と、生成する単語の断片（トークン）ごとに別の文章を参照できる方式を比較している。資料を検索して答えるAIの設計を理解する入口になる。</p>
+<p class="reading">図1で、質問が検索器に入り、見つかった文章が生成器に渡る経路をたどる。この二段階を意識すると、誤答を調べるときに「検索結果に答えが含まれていたか」と「含まれていた内容を回答に使えたか」を別々に問える。</p>
+<div class="links">
+<a href="https://www.alphaxiv.org/ja/abs/2005.11401">要旨の和訳・AI解説</a>
+<a href="https://arxiv.org/abs/2005.11401">原論文</a>
+</div>
+</div>
+</article>
+<article>
+<span class="number">10</span>
+<div>
+<h3>ReAct　調べた結果を見て、次の行動をどう変えるか</h3>
+<p class="meta">2022年　ReAct: Synergizing Reasoning and Acting in Language Models — Shunyu Yao ほか</p>
+<p class="reading">複数の事実を調べないと答えられない質問では、最初の検索結果を読んで初めて、次に調べる対象が分かることがある。ReActは、次に何をするかを文章で整理し、検索などの行動を取り、その結果を受けて計画を更新する。この手順を質問応答に加え、模擬環境での意思決定でも試した。</p>
+<p class="reading">図1の質問応答例で、最初の検索結果のどの語が次の検索につながったかを追う。RAGを読んだ後なら、検索をいつ実行し、次の検索語を誰が決めるのかという違いが見える。</p>
+<div class="links">
+<a href="https://www.alphaxiv.org/ja/abs/2210.03629">要旨の和訳・AI解説</a>
+<a href="https://arxiv.org/abs/2210.03629">原論文</a>
+</div>
+</div>
+</article>
+<article>
+<span class="number">11</span>
+<div>
+<h3>GAN　本物らしい画像を作るための採点役をどう育てるか</h3>
+<p class="meta">2014年　Generative Adversarial Networks — Ian Goodfellow ほか</p>
+<p class="reading">生成器は訓練データに似たサンプルを作る。識別器は、与えられたサンプルが訓練データ由来か生成器由来かを判定する。生成器は識別器を誤らせるように、識別器は両者を見分けられるように学習する。何を改善すれば本物に近づくかという信号を、識別器から得る発想が中心にある。</p>
+<p class="reading">図1の分布を左から右へ追う。最初に識別器が区別しやすかった場所で、生成器の分布がどう動くかを見ると、二つのモデルが必要な理由を式に入る前につかめる。</p>
+<div class="links">
+<a href="https://hiroyukichishiro.com/nips-generative-adversarial-networks/">本文和訳</a>
+<a href="https://arxiv.org/abs/1406.2661">原論文</a>
+</div>
+</div>
+</article>
+<article>
+<span class="number">12</span>
+<div>
+<h3>潜在拡散モデル　文章を手掛かりに、高解像度の画像をどう作るか</h3>
+<p class="meta">2021年　High-Resolution Image Synthesis with Latent Diffusion Models — Robin Rombach ほか</p>
+<p class="reading">高解像度の画像の全画素に対して何度もノイズを除くと、計算量が大きくなる。著者らは画像を小さな潜在表現に圧縮し、その空間でノイズを段階的に除いて、最後に画素へ戻した。さらに、クロスアテンションを介してテキストなどの条件を画像生成に反映できるようにした。</p>
+<p class="reading">図3を二度見る。まず画像が「圧縮 → 潜在空間での処理 → 画像への復元」と流れる経路を追う。次に文章の情報が横から入る位置を見る。先に読んだTransformerのアテンションが、異なる種類のデータを結び付ける場面が分かる。</p>
+<div class="links">
+<a href="https://hiroyukichishiro.com/high-resolution-image-synthesis-with-latent-diffusion-models/">本文和訳</a>
+<a href="https://arxiv.org/abs/2112.10752">原論文</a>
+</div>
+</div>
+</article>
+</section>
+</main>
+<footer>
+<a href="#top">目次に戻る ↑</a></footer>
+</body>
+</html>
